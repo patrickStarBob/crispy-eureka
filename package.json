@@ -3,16 +3,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "example:lighting": "tsx examples/lighting.mts",
+    "example:sunset": "tsx examples/sunset.mts",
+    "example:flower": "tsx examples/flower.mts",
+    "example:illusion": "tsx examples/illusion.mts",
+    "example:science": "tsx examples/science.mts",
     "typecheck": "tsc --noEmit",
     "train": "tsx src/brain/train.ts"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20261230.0",
     "tsx": "^4.19.0",
-    "typescript": "^5.7.0",
-    "wrangler": "^4.0.0"
+    "typescript": "^5.7.0"
   },
   "license": "MIT"
 }

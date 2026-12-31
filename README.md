@@ -2,12 +2,13 @@
 
 Mathematical CPU animation engine for agents: 2D, 2.5D and 3D lighting/shading from scene mathematics. Easy animation without GPU or AI video generation.
 
-A headless 2.5D animation engine that runs inside a Cloudflare Worker. You give it a
-prompt; a planner turns that into a scene graph; a software rasterizer renders it to
-PNG or animated APNG. No browser, no canvas, no native dependencies.
+A headless mathematical animation engine for agents, running locally on CPU. An agent
+authors a scene graph (or uses the deterministic planner); a software rasterizer renders
+it to PNG or animated APNG. No browser, no canvas, no GPU, no native dependencies.
+Hosting or serving it is up to the user.
 
 ```
-prompt ──► planner (Workers AI LLM, with deterministic fallback)
+prompt ──► deterministic planner (or agent-authored SceneSpec)
               │
               ▼
         SceneSpec (JSON)
@@ -33,10 +34,9 @@ prompt ──► planner (Workers AI LLM, with deterministic fallback)
 
 There are two brains, and they are not the same thing:
 
-1. **The planner** (`src/brain/planner.ts`) — an LLM (Workers AI `llama-3.1-8b-instruct`)
-   that turns a prompt into a `SceneSpec`. This is what actually drives the engine today.
-   If Workers AI is unavailable it falls back to a deterministic procedural planner, so the
-   endpoint never hard-fails.
+1. **The planner** (`src/brain/planner.ts`) — a deterministic procedural planner that
+   turns a prompt into a `SceneSpec` locally. Agents can also author `SceneSpec` JSON
+   directly, which is the intended primary use.
 2. **The style network** (`src/brain/nn.ts`) — a real, trainable MLP (16→32→16→4) that maps
    a prompt embedding to continuous style parameters (camera drift, palette shift, motion
    energy, depth spread). **The shipped weights are seeded pseudo-random and untrained.**
@@ -45,51 +45,29 @@ There are two brains, and they are not the same thing:
 
 The architecture and training loop are included for experimentation.
 
-## API
-
-### `POST /generate`
-
-```json
-{
-  "prompt": "a calm sunset over the ocean with drifting particles",
-  "width": 320,
-  "height": 180,
-  "fps": 12,
-  "duration": 1,
-  "format": "apng"
-}
-```
-
-Returns `image/apng` (or `image/png` when `format: "png"` or only one frame).
-Response headers: `x-plan-source` (`ai` or `fallback`), `x-frame-count`.
-
-### `POST /plan`
-
-Same body, returns the `SceneSpec` JSON instead of an image. Useful for debugging prompts.
-
-### `GET /`
-
-A minimal UI: type a prompt, get the animation back.
-
-## Running it
+## Running locally
 
 ```bash
 npm install
-npm run dev      # wrangler dev
-npm run deploy   # wrangler deploy
+npm run example:lighting
+npm run example:sunset
+npm run example:flower
+npm run example:science
 ```
 
-## Limits you will hit
+Examples write PNG/APNG beside their scripts. Convert APNG to MP4 with ffmpeg if needed:
 
-- **CPU time.** The Free plan gives 10 ms CPU per invocation. A 320×180 frame is already
-  around that. Use small resolutions and few frames on Free, or move to Workers Paid
-  (30 s CPU) for anything real.
-- **Frame budget.** The worker caps output at 48 frames and 480×270 pixels per request.
-- **No video container.** APNG is what you get. For MP4/WebM you need an encoder —
-  ffmpeg in a Container, or Cloudflare Stream for delivery.
-- **No text rendering.** There is no font rasterizer in the engine yet.
-- **No anti-aliasing.** Edges are hard; supersample by rendering at 2× and downscaling if
-  you need it.
+```bash
+ffmpeg -i examples/flower.apng -c:v libx264 -pix_fmt yuv420p flower.mp4
+```
+
+## Limits
+
+- **CPU time.** Software rendering cost scales with resolution, frame count, node count,
+  blur and grain. No hosted frame cap: local machine decides.
+- **No video container.** APNG is native output. MP4/WebM via ffmpeg.
+- **No text rendering.** No font rasterizer yet.
+- **No anti-aliasing.** Edges are hard; supersample by rendering at 2x and downscaling.
 
 ## SceneSpec reference
 
