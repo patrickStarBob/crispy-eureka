@@ -5,6 +5,7 @@ lighting/shading rendered on CPU from scene mathematics.
 
 No GPU. No browser. No canvas. No AI video generation.
 An agent authors a scene, the engine renders it deterministically, locally.
+Hosting or serving it is up to the user.
 
 ```text
 agent-authored SceneSpec JSON ──► timeline ──► projection ──► software rasterizer ──► PNG / APNG
@@ -13,9 +14,9 @@ prompt ──► deterministic planner ─┘                                   
 
 | 3D lighting | Flower blooming |
 | --- | --- |
-| ![Lighting](examples/lighting.gif) | ![Flower](examples/flower.gif) |
+| ![Lighting](examples/Lighting%20GIF.gif) | ![Flower](examples/Flower%20GIF.gif) |
 | **Double-slit interference** | **Spacetime curvature** |
-| ![Double slit](examples/double-slit.gif) | ![Spacetime](examples/spacetime.gif) |
+| ![Double slit](examples/Double%20slit%20GIF.gif) | ![Spacetime](examples/Spacetime%20GIF.gif) |
 
 ## Why
 
