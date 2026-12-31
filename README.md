@@ -12,6 +12,12 @@ agent-authored SceneSpec JSON ──► timeline ──► projection ──► 
 prompt ──► deterministic planner ─┘                                             └─► MP4 via ffmpeg
 ```
 
+| 3D lighting | Flower blooming |
+| --- | --- |
+| ![Lighting](examples/lighting.gif) | ![Flower](examples/flower.gif) |
+| **Double-slit interference** | **Spacetime curvature** |
+| ![Double slit](examples/double-slit.gif) | ![Spacetime](examples/spacetime.gif) |
+
 ## Why
 
 AI video generators are expensive and free tiers are heavily limited.
