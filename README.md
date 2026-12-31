@@ -5,7 +5,6 @@ lighting/shading rendered on CPU from scene mathematics.
 
 No GPU. No browser. No canvas. No AI video generation.
 An agent authors a scene, the engine renders it deterministically, locally.
-Hosting or serving it is up to the user.
 
 ```text
 agent-authored SceneSpec JSON ──► timeline ──► projection ──► software rasterizer ──► PNG / APNG
