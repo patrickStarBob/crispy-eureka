@@ -43,8 +43,7 @@ There are two brains, and they are not the same thing:
    Run `npm run train` after replacing `DATASET` in `src/brain/train.ts` with real labelled
    examples to get weights worth using.
 
-I did not train a model for you — that needs a dataset and compute that don't exist in this
-session. The architecture and the training loop are here so you can.
+The architecture and training loop are included for experimentation.
 
 ## API
 
