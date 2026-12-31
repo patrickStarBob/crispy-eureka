@@ -1,0 +1,11 @@
+{
+  "name": "anim-engine",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-30",
+  "ai": {
+    "binding": "AI"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
